@@ -1,6 +1,7 @@
 class IssuesController < ApplicationController
   def create
-    Issues.new(params[:repo]).each do |issue|
+    issues = Issues.new(params[:repo])
+    issues.each do |issue|
       Issue.find_or_create_by(
         repo: params[:repo],
         title: issue[:title],
@@ -9,6 +10,12 @@ class IssuesController < ApplicationController
       )
     end
 
-    render json: { success: true }
+    render json: {
+      repo: params[:repo],
+      issues_fetched: issues.count,
+      cached_successfully: true
+    }
+  rescue Octokit::NotFound => e
+    render json: { error: "Repo not found!" }, status: :not_found
   end
 end
