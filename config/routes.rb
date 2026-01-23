@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   post "analyze", to: "analysis#create"
-  post "sync", to: "issues#create"
+  post "scan", to: "issues#create"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
