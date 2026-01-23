@@ -28,7 +28,7 @@ class IssuesContext
         model: ENV["OLLAMA_MODEL"],
         messages: [
           { role: "system", content: "You are a helpful assistant." },
-          { role: "user", content: created_prompt },
+          { role: "user", content: created_prompt }
         ],
         stream: false
       }.to_json
