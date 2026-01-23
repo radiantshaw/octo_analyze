@@ -1,4 +1,6 @@
 class IssuesContext
+  class NoIssuesForGivenRepo < StandardError; end
+
   def initialize(repo)
     @repo = repo
     @issues = Issue.where(repo: repo).limit(ENV["NUMBER_OF_ISSUES_TO_SEND_LLM"])
@@ -41,6 +43,8 @@ class IssuesContext
   attr_reader :repo, :issues
 
   def context
+    raise NoIssuesForGivenRepo if issues.size.zero?
+
     issues.reduce("") do |acc, issue|
       acc + <<~MARKDOWN
 
