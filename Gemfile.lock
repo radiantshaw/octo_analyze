@@ -341,6 +341,7 @@ DEPENDENCIES
   brakeman
   debug
   dotenv-rails (~> 3.2)
+  faraday (~> 2.14)
   kamal
   octokit (~> 10.0)
   puma (>= 5.0)
