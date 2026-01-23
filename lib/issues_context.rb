@@ -25,7 +25,7 @@ class IssuesContext
       req.options.timeout = Integer(ENV["OLLAMA_CONNECTION_REQUEST_TIMEOUT"])
       req.headers["Content-Type"] = "application/json"
       req.body = {
-        model: "tinyllama",
+        model: ENV["OLLAMA_MODEL"],
         messages: [
           { role: "system", content: "You are a helpful assistant." },
           { role: "user", content: created_prompt },
