@@ -48,3 +48,4 @@ end
 
 gem "octokit", "~> 10.0"
 gem "dotenv-rails", "~> 3.2"
+gem "faraday", "~> 2.14"
